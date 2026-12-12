@@ -1,0 +1,37 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Local runtime databases & logs
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+
+# Environment secrets
+.env
+.env.local
+
+# Node / React frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Rust / eBPF build artifacts
+interceptor_rust_ebpf/target/
+**/target/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

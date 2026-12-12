@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "ebpf_probe",
+    "userspace_agent",
+]
+resolver = "2"

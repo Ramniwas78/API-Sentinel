@@ -1,0 +1,13 @@
+[package]
+name = "api-sentinel-ebpf"
+version = "0.1.0"
+edition = "2021"
+description = "Linux eBPF socket trace probe for API-Sentinel (requires Linux kernel + Aya)"
+
+[dependencies]
+aya-ebpf = "0.1.0"
+aya-log-ebpf = "0.1.0"
+
+[[bin]]
+name = "api-sentinel-ebpf"
+path = "src/main.rs"

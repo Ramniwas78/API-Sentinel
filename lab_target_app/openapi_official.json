@@ -1,0 +1,82 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "NovaCart E-Commerce Microservice (Official Contract)",
+    "version": "2.0.0",
+    "description": "Official documented API inventory for the local authorized e-commerce lab. Shadow and deprecated Zombie endpoints are intentionally absent from this contract."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8001",
+      "description": "Localhost Authorized Lab Server"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service health check",
+        "x-required-roles": ["anonymous", "customer", "support", "admin"]
+      }
+    },
+    "/api/v2/auth/login": {
+      "post": {
+        "summary": "Obtain lab session token",
+        "x-required-roles": ["anonymous", "customer", "support", "admin"]
+      }
+    },
+    "/api/v2/products": {
+      "get": {
+        "summary": "List catalog products",
+        "x-required-roles": ["anonymous", "customer", "support", "admin"]
+      }
+    },
+    "/api/v2/products/{product_id}": {
+      "get": {
+        "summary": "Get single product details",
+        "x-required-roles": ["anonymous", "customer", "support", "admin"]
+      }
+    },
+    "/api/v2/orders": {
+      "post": {
+        "summary": "Create a new order",
+        "x-required-roles": ["customer", "support", "admin"]
+      }
+    },
+    "/api/v2/orders/{order_id}": {
+      "get": {
+        "summary": "Get order details (owner or admin only)",
+        "x-required-roles": ["customer", "support", "admin"]
+      }
+    },
+    "/api/v2/billing/{user_id}": {
+      "get": {
+        "summary": "Get user billing record (owner or admin only)",
+        "x-required-roles": ["customer", "admin"]
+      }
+    },
+    "/api/v2/users/{user_id}": {
+      "patch": {
+        "summary": "Update user profile (name/phone only)",
+        "x-required-roles": ["customer", "admin"]
+      }
+    },
+    "/api/v2/admin/users": {
+      "get": {
+        "summary": "List all platform users (Admin only)",
+        "x-required-roles": ["admin"]
+      }
+    },
+    "/api/v2/admin/refund/{order_id}": {
+      "post": {
+        "summary": "Issue refund for an order (Admin/Support only)",
+        "x-required-roles": ["support", "admin"]
+      }
+    },
+    "/api/v2/admin/orders/{order_id}": {
+      "delete": {
+        "summary": "Delete an order permanently (Admin only)",
+        "x-required-roles": ["admin"]
+      }
+    }
+  }
+}
